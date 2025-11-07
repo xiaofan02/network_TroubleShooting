@@ -1,0 +1,18 @@
+# Web框架
+Flask==3.0.0
+
+# HTTP请求
+requests==2.31.0
+
+# SSH连接（支持多种网络设备）
+netmiko==4.3.0
+paramiko==3.4.0
+
+# 异步支持
+asyncio
+
+# 日志
+colorlog==6.8.0
+
+# JSON处理
+jsonschema==4.20.0

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>路由协议诊断 - AI网络诊断平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            background: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s;
+        }
+        .nav-tab:hover {
+            background: #e9ecef;
+        }
+        .nav-tab.active {
+            background: #4CAF50;
+            color: white;
+        }
+        .protocol-selector {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .protocol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .protocol-option {
+            padding: 15px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .protocol-option:hover {
+            border-color: #4CAF50;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+        }
+        .protocol-option.selected {
+            border-color: #4CAF50;
+            background: #e8f5e9;
+        }
+        .protocol-option input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .report-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .report-content {
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌐 路由协议诊断平台</h1>
+            <p class="subtitle">OSPF · BGP · EIGRP · RIP · IS-IS · 静态路由</p>
+        </header>
+
+        <!-- 导航标签 -->
+        <div class="nav-tabs">
+            <a href="/" class="nav-tab">智能诊断</a>
+            <a href="/routing" class="nav-tab active">路由协议诊断</a>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧：配置区 -->
+            <div class="chat-section">
+                <div class="section-header">
+                    <h2>⚙️ 诊断配置</h2>
+                </div>
+
+                <!-- 协议选择 -->
+                <div class="protocol-selector">
+                    <h3>选择要诊断的路由协议</h3>
+                    <div class="protocol-grid" id="protocolGrid">
+                        <!-- 动态加载协议选项 -->
+                    </div>
+                </div>
+
+                <!-- 设备配置 -->
+                <div class="protocol-selector">
+                    <h3>设备配置</h3>
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <button class="btn-secondary" onclick="loadDevicesConfig()">从配置文件加载</button>
+                        <button class="btn-secondary" onclick="addDeviceForm()">手动添加设备</button>
+                    </div>
+                    <div id="devicesList"></div>
+                    <button id="addMoreDeviceBtn" class="btn-secondary" style="margin-top: 10px; display: none;" onclick="addDeviceForm()">+ 添加更多设备</button>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="action-buttons" style="margin-top: 20px;">
+                    <button id="startDiagnosisBtn" class="btn-success" onclick="startDiagnosis()">开始诊断</button>
+                    <button class="btn-warning" onclick="clearConfig()">清空配置</button>
+                </div>
+            </div>
+
+            <!-- 右侧：诊断状态和结果 -->
+            <div class="status-section">
+                <div class="section-header">
+                    <h2>📊 诊断状态</h2>
+                </div>
+
+                <!-- 当前状态 -->
+                <div class="status-card">
+                    <h3>当前状态</h3>
+                    <div id="currentStatus" class="status-content">
+                        <span class="status-badge waiting">等待配置</span>
+                    </div>
+                </div>
+
+                <!-- 进度信息 -->
+                <div class="status-card">
+                    <h3>诊断进度</h3>
+                    <div id="progressInfo" class="status-content">
+                        <p class="empty-tip">等待开始...</p>
+                    </div>
+                </div>
+
+                <!-- AI分析报告 -->
+                <div class="status-card">
+                    <h3>AI分析报告</h3>
+                    <div id="analysisReport" class="status-content">
+                        <p class="empty-tip">等待诊断结果...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 完整报告 -->
+        <div class="report-section" id="fullReportSection" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2>📄 完整诊断报告</h2>
+                <button class="btn-primary" onclick="downloadReport()">下载报告</button>
+            </div>
+            <div id="fullReport" class="report-content"></div>
+        </div>
+    </div>
+
+    <!-- 加载动画 -->
+    <div id="loading" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p id="loadingText">正在处理...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/routing.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "devices": [
+    {
+      "ip": "10.1.40.77",
+      "username": "cisco",
+      "password": "cisco",
+      "type": "cisco",
+      "description": "OSPF设备1"
+    },
+    {
+      "ip": "10.1.40.78",
+      "username": "cisco",
+      "password": "cisco",
+      "type": "cisco",
+      "description": "OSPF设备2"
+    }
+  ],
+  "ospf_commands": [
+    "show ip ospf neighbor",
+    "show ip ospf",
+    "show ip route ospf",
+    "show ip ospf interface brief",
+    "show ip ospf database",
+    "show running-config | section router ospf"
+  ],
+  "options": {
+    "auto_save_report": true,
+    "report_filename": "ospf_diagnosis_report.txt",
+    "verbose": true
+  }
+}

@@ -1,0 +1,267 @@
+============================================================
+OSPF自动诊断报告
+============================================================
+
+## 原始诊断数据
+
+### 设备: 10.1.40.77
+
+命令: show ip ospf neighbor
+----------------------------------------
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/BDR        00:00:32    10.1.1.2        GigabitEthernet1
+
+
+命令: show ip ospf
+----------------------------------------
+
+ Routing Process "ospf 1" with ID 1.1.1.1
+ Start time: 00:07:07.382, Time elapsed: 05:02:38.655
+ Supports only single TOS(TOS0) routes
+ Supports opaque LSA
+ Supports Link-local Signaling (LLS)
+ Supports area transit capability
+ Supports NSSA (compatible with RFC 3101)
+ Supports Database Exchange Summary List Optimization (RFC 5243)
+ Event-log enabled, Maximum number of events: 1000, Mode: cyclic
+ It is an area border router
+ Router is not originating router-LSAs with maximum metric
+ Initial SPF schedule delay 50 msecs
+ Minimum hold time between two consecutive SPFs 200 msecs
+ Maximum wait time between two consecutive SPFs 5000 msecs
+ Incremental-SPF disabled
+ Initial LSA throttle delay 50 msecs
+ Minimum hold time for LSA throttle 200 msecs
+ Maximum wait time for LSA throttle 5000 msecs
+ Minimum LSA arrival 100 msecs
+ LSA group pacing timer 240 secs
+ Interface flood pacing timer 33 msecs
+ Retransmission pacing timer 66 msecs
+ EXCHANGE/LOADING adjacency limit: initial 300, process maximum 300
+ Number of external LSA 0. Checksum Sum 0x000000
+ Number of opaque AS LSA 0. Checksum Sum 0x000000
+ Number of DCbitless external and opaque AS LSA 0
+ Number of DoNotAge external and opaque AS LSA 0
+ Number of areas in this router is 2. 2 normal 0 stub 0 nssa
+ Number of areas transit capable is 0
+ External flood list length 0
+ IETF NSF helper support enabled
+ Cisco NSF helper support enabled
+ Reference bandwidth unit is 100 mbps
+    Area BACKBONE(0)
+        Number of interfaces in this area is 1
+	Area has no authentication
+	SPF algorithm last executed 04:55:45.114 ago
+	SPF algorithm executed 6 times
+	Area ranges are
+	Number of LSA 4. Checksum Sum 0x0159CD
+	Number of opaque link LSA 0. Checksum Sum 0x000000
+	Number of DCbitless LSA 0
+	Number of indication LSA 0
+	Number of DoNotAge LSA 0
+	Flood list length 0
+    Area 1
+        Number of interfaces in this area is 1 (1 loopback)
+	Area has no authentication
+	SPF algorithm last executed 04:55:45.115 ago
+	SPF algorithm executed 1 times
+	Area ranges are
+	Number of LSA 3. Checksum Sum 0x019FC6
+	Number of opaque link LSA 0. Checksum Sum 0x000000
+	Number of DCbitless LSA 0
+	Number of indication LSA 0
+	Number of DoNotAge LSA 0
+	Flood list length 0
+
+
+
+命令: show ip route ospf
+----------------------------------------
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is 10.1.40.254 to network 0.0.0.0
+
+      2.0.0.0/32 is subnetted, 1 subnets
+O        2.2.2.2 [110/2] via 10.1.1.2, 04:55:46, GigabitEthernet1
+
+
+命令: show ip ospf interface brief
+----------------------------------------
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Gi1          1     0               10.1.1.1/24        1     DR    1/1
+Lo0          1     1               1.1.1.1/32         1     LOOP  0/0
+
+
+命令: show ip ospf database
+----------------------------------------
+
+            OSPF Router with ID (1.1.1.1) (Process ID 1)
+
+		Router Link States (Area 0)
+
+Link ID         ADV Router      Age         Seq#       Checksum Link count
+1.1.1.1         1.1.1.1         1791        0x8000000D 0x008182 1         
+2.2.2.2         2.2.2.2         123         0x8000000C 0x004D96 2         
+
+		Net Link States (Area 0)
+
+Link ID         ADV Router      Age         Seq#       Checksum
+10.1.1.1        1.1.1.1         56          0x8000000A 0x0052C1
+
+		Summary Net Link States (Area 0)
+
+Link ID         ADV Router      Age         Seq#       Checksum
+1.1.1.1         1.1.1.1         1791        0x80000009 0x0037F4
+
+		Router Link States (Area 1)
+
+Link ID         ADV Router      Age         Seq#       Checksum Link count
+1.1.1.1         1.1.1.1         1791        0x8000000A 0x00C15A 1         
+
+		Summary Net Link States (Area 1)
+
+Link ID         ADV Router      Age         Seq#       Checksum
+2.2.2.2         1.1.1.1         1791        0x80000009 0x001314
+10.1.1.0        1.1.1.1         1791        0x80000009 0x00CB58
+
+
+命令: show running-config | section router ospf
+----------------------------------------
+router ospf 1
+ router-id 1.1.1.1
+ network 1.1.1.0 0.0.0.255 area 1
+ network 10.1.1.0 0.0.0.255 area 0
+
+### 设备: 10.1.40.78
+
+命令: show ip ospf neighbor
+----------------------------------------
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           1   FULL/DR         00:00:37    10.1.1.1        GigabitEthernet1
+
+
+命令: show ip ospf
+----------------------------------------
+ Routing Process "ospf 1" with ID 2.2.2.2
+ Start time: 00:08:48.781, Time elapsed: 05:00:50.443
+ Supports only single TOS(TOS0) routes
+ Supports opaque LSA
+ Supports Link-local Signaling (LLS)
+ Supports area transit capability
+ Supports NSSA (compatible with RFC 3101)
+ Supports Database Exchange Summary List Optimization (RFC 5243)
+ Event-log enabled, Maximum number of events: 1000, Mode: cyclic
+ Router is not originating router-LSAs with maximum metric
+ Initial SPF schedule delay 50 msecs
+ Minimum hold time between two consecutive SPFs 200 msecs
+ Maximum wait time between two consecutive SPFs 5000 msecs
+ Incremental-SPF disabled
+ Initial LSA throttle delay 50 msecs
+ Minimum hold time for LSA throttle 200 msecs
+ Maximum wait time for LSA throttle 5000 msecs
+ Minimum LSA arrival 100 msecs
+ LSA group pacing timer 240 secs
+ Interface flood pacing timer 33 msecs
+ Retransmission pacing timer 66 msecs
+ EXCHANGE/LOADING adjacency limit: initial 300, process maximum 300
+ Number of external LSA 0. Checksum Sum 0x000000
+ Number of opaque AS LSA 0. Checksum Sum 0x000000
+ Number of DCbitless external and opaque AS LSA 0
+ Number of DoNotAge external and opaque AS LSA 0
+ Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+ Number of areas transit capable is 0
+ External flood list length 0
+ IETF NSF helper support enabled
+ Cisco NSF helper support enabled
+ Reference bandwidth unit is 100 mbps
+    Area BACKBONE(0)
+        Number of interfaces in this area is 2 (1 loopback)
+	Area has no authentication
+	SPF algorithm last executed 04:55:48.477 ago
+	SPF algorithm executed 4 times
+	Area ranges are
+	Number of LSA 4. Checksum Sum 0x0159CD
+	Number of opaque link LSA 0. Checksum Sum 0x000000
+	Number of DCbitless LSA 0
+	Number of indication LSA 0
+	Number of DoNotAge LSA 0
+	Flood list length 0
+
+
+
+命令: show ip route ospf
+----------------------------------------
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+       & - replicated local route overrides by connected
+
+Gateway of last resort is 10.1.40.254 to network 0.0.0.0
+
+      1.0.0.0/32 is subnetted, 1 subnets
+O IA     1.1.1.1 [110/2] via 10.1.1.1, 04:55:49, GigabitEthernet1
+
+
+命令: show ip ospf interface brief
+----------------------------------------
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          1     0               2.2.2.2/32         1     LOOP  0/0
+Gi1          1     0               10.1.1.2/24        1     BDR   1/1
+
+
+命令: show ip ospf database
+----------------------------------------
+
+            OSPF Router with ID (2.2.2.2) (Process ID 1)
+
+		Router Link States (Area 0)
+
+Link ID         ADV Router      Age         Seq#       Checksum Link count
+1.1.1.1         1.1.1.1         1795        0x8000000D 0x008182 1         
+2.2.2.2         2.2.2.2         125         0x8000000C 0x004D96 2         
+
+		Net Link States (Area 0)
+
+Link ID         ADV Router      Age         Seq#       Checksum
+10.1.1.1        1.1.1.1         61          0x8000000A 0x0052C1
+
+		Summary Net Link States (Area 0)
+
+Link ID         ADV Router      Age         Seq#       Checksum
+1.1.1.1         1.1.1.1         1795        0x80000009 0x0037F4
+
+
+命令: show running-config | section router ospf
+----------------------------------------
+router ospf 1
+ router-id 2.2.2.2
+ network 2.2.2.0 0.0.0.255 area 0
+ network 10.1.1.0 0.0.0.255 area 0
+
+
+============================================================
+## AI分析报告
+============================================================
+
+API请求超时: 已重试3次仍然失败。请检查网络连接或API服务状态，建议稍后再试。

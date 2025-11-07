@@ -1,0 +1,29 @@
+{
+    "api": {
+        "url": "https://api.siliconflow.cn/v1/chat/completions",
+        "key": "sk-fsjeyrngcmbksyckgpobtamyvqtyuejfpmgqtzzhbsbmhgxj",
+        "model": "Qwen/Qwen3-30B-A3B"
+    },
+    "devices": {
+        "default_username": "admin",
+        "default_password": "",
+        "timeout": 30,
+        "supported_vendors": [
+            "cisco",
+            "huawei",
+            "h3c",
+            "ruijie",
+            "juniper",
+            "fortinet"
+        ]
+    },
+    "web": {
+        "host": "0.0.0.0",
+        "port": 5001,
+        "debug": true
+    },
+    "scripts": {
+        "save_path": "./scripts",
+        "max_retry": 3
+    }
+}

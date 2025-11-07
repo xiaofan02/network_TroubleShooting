@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI网络诊断平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            background: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s;
+        }
+        .nav-tab:hover {
+            background: #e9ecef;
+        }
+        .nav-tab.active {
+            background: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🔧 AI网络诊断平台</h1>
+            <p class="subtitle">智能诊断 · 自动修复 · 精准定位</p>
+        </header>
+
+        <!-- 导航标签 -->
+        <div class="nav-tabs">
+            <a href="/" class="nav-tab active">智能诊断</a>
+            <a href="/routing" class="nav-tab">路由协议诊断</a>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧：对话区 -->
+            <div class="chat-section">
+                <div class="section-header">
+                    <h2>💬 智能诊断助手</h2>
+                </div>
+
+                <!-- 对话显示区 -->
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message system">
+                        <div class="message-content">
+                            <p>您好！我是AI网络诊断助手。</p>
+                            <p>请描述您遇到的网络问题，我会帮您快速定位并解决。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 输入区 -->
+                <div class="chat-input-area">
+                    <textarea
+                        id="userInput"
+                        placeholder="请描述网络问题，例如：内网访问某个服务器很慢..."
+                        rows="3"
+                    ></textarea>
+                    <button id="sendBtn" class="btn-primary">发送</button>
+                </div>
+            </div>
+
+            <!-- 右侧：诊断状态 -->
+            <div class="status-section">
+                <div class="section-header">
+                    <h2>📊 诊断状态</h2>
+                </div>
+
+                <!-- 当前状态 -->
+                <div class="status-card">
+                    <h3>当前状态</h3>
+                    <div id="currentStatus" class="status-content">
+                        <span class="status-badge waiting">等待中</span>
+                    </div>
+                </div>
+
+                <!-- 诊断步骤 -->
+                <div class="status-card">
+                    <h3>诊断步骤</h3>
+                    <div id="diagnosisSteps" class="steps-list">
+                        <p class="empty-tip">等待生成诊断计划...</p>
+                    </div>
+                </div>
+
+                <!-- 执行结果 -->
+                <div class="status-card">
+                    <h3>执行结果</h3>
+                    <div id="executionResults" class="results-list">
+                        <p class="empty-tip">等待执行...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作按钮区 -->
+        <div class="action-buttons">
+            <button id="generatePlanBtn" class="btn-secondary" disabled>生成诊断计划</button>
+            <button id="executePlanBtn" class="btn-success" disabled>开始执行诊断</button>
+            <button id="clearBtn" class="btn-warning">清空会话</button>
+        </div>
+    </div>
+
+    <!-- 加载动画 -->
+    <div id="loading" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>AI正在思考中...</p>
+    </div>
+
+    <!-- 设备信息收集弹窗 -->
+    <div id="deviceModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔌 添加网络设备</h2>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p class="modal-tip">请输入需要诊断的网络设备信息（可添加多个设备）</p>
+
+                <div id="devicesList">
+                    <!-- 设备表单将动态添加到这里 -->
+                </div>
+
+                <button id="addDeviceBtn" class="btn-secondary">+ 添加设备</button>
+            </div>
+            <div class="modal-footer">
+                <button id="saveDevicesBtn" class="btn-primary">保存设备并开始诊断</button>
+                <button id="cancelBtn" class="btn-warning">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
